@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-primary: #01204c;
+  --color-primary-light: #0d3b7a;
+  --color-primary-dark: #001533;
+  --color-text: #1f2937;
+  --color-text-light: #4b5563;
+  --color-background: #ffffff;
+  --color-background-container: #ffffff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased text-text bg-background;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-primary;
+  }
+
+  .bg-primary h1,
+  .bg-primary h2,
+  .bg-primary h3,
+  .bg-primary h4,
+  .bg-primary h5,
+  .bg-primary h6 {
+    @apply text-white;
+  }
+}
+
+@layer components {
+  .prose-primary {
+    @apply prose prose-gray max-w-none;
+  }
+
+  .prose-primary table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .prose-primary h1,
+  .prose-primary h2,
+  .prose-primary h3,
+  .prose-primary h4 {
+    @apply text-primary;
+  }
+
+  .prose-primary a {
+    @apply text-primary hover:text-primary-light no-underline;
+  }
+
+  .prose-primary strong {
+    @apply text-primary;
+  }
+
+  .prose-primary blockquote {
+    @apply border-primary/30;
+  }
+
+  .prose-primary code {
+    @apply bg-primary/10 text-primary px-1.5 py-0.5 rounded;
+  }
+
+  .prose-primary pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+}
+
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .animate-slide-down {
+    animation: slideDown 0.2s ease-out;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}

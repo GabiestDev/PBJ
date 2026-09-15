@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Atualizar com o domínio oficial após o deploy. Ex.:
+# Sitemap: https://paroquiabomjesus.org/sitemap.xml
